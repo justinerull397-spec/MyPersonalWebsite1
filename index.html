@@ -1,355 +1,604 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#06140f">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>EXPLORE CATANDUANES — The Happy Island</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<!-- ============ WELCOME ============ -->
-<section id="welcome-screen" class="overlay">
-  <div class="hero-bg"></div>
-  <div class="weave" aria-hidden="true"></div>
-  <canvas id="fireflies"></canvas>
-  <div class="float-field" id="float-field" aria-hidden="true"></div>
-  <div class="welcome-inner">
-    <p class="bikol" id="cover-bikol">Marhay na aldaw!</p>
-    <p class="eyebrow">Bicol Region · Philippines</p>
-    <h1>EXPLORE <span>CATANDUANES</span></h1>
-    <p class="lead">Your pocket guide to <b>The Happy Island</b> — surf-kissed beaches, rolling Pacific hills, hidden waterfalls and abaca-woven heritage.</p>
-    <div class="pills">
-      <span class="pill"><i data-lucide="map-pin"></i> Smart GPS</span>
-      <span class="pill"><i data-lucide="bus"></i> Live Transit</span>
-      <span class="pill"><i data-lucide="ticket"></i> Direct Booking</span>
-      <span class="pill"><i data-lucide="mountain"></i> <span id="pill-spots">30 Spots</span></span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fdfbf8" />
+    <title>Justine Edwin V. Rull — Computer Science Student</title>
+    <meta
+      name="description"
+      content="Justine Edwin V. Rull is a Design and Computer Science student at Catanduanes State University (CatSU). Explore his projects, skills, and experience."
+    />
+    <script>
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem("justine-portfolio-theme");
+        } catch (error) {
+          console.warn("Unable to read the saved color theme; using the system preference.", error);
+        }
+        if (theme !== "light" && theme !== "dark") theme = "dark";
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#13100e" : "#fdfbf8";
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:opsz,wght@5..120,500;5..120,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./index.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Justine Edwin V. Rull",
+        "jobTitle": "Computer Science Student",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Catanduanes State University"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Catanduanes",
+          "addressCountry": "Philippines"
+        },
+        "knowsAbout": ["Product Design", "Computer Science", "Prototyping", "User Research"]
+      }
+    </script>
+  </head>
+  <body class="intro-open">
+    <div class="intro-screen" id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+      <div class="intro-floats" aria-hidden="true">
+        <span class="intro-float intro-float-orbit"></span>
+        <span class="intro-float intro-float-dot"></span>
+        <span class="intro-float intro-float-diamond"></span>
+        <span class="intro-float intro-float-ring"></span>
+        <!-- <span class="intro-float intro-float-star">✳</span> -->
+      </div>
+      <div class="intro-content">
+        <span class="intro-mark" aria-hidden="true"><img src="./assets/jr-brand-mark.png" alt="" /></span>
+        <p class="intro-eyebrow">CATANDUANES STATE UNIVERSITY</p>
+        <h1 id="intro-title">Justine’s<br /><em>Personal Website</em></h1>
+        <p class="intro-message">Computer Science student · Lazy but with big dreams</p>
+        <div class="intro-progress" aria-hidden="true"><span></span></div>
+        <button class="intro-skip" type="button">Skip intro</button>
+      </div>
     </div>
-    <button id="start-btn" class="btn-gold">Start Exploring <i data-lucide="arrow-up-right"></i></button>
-    <p class="cover-tip" id="cover-tip"></p>
-  </div>
-  <div class="scroll-hint"><i data-lucide="chevrons-up"></i></div>
-</section>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <a class="identity" href="#home" aria-label="Justine Edwin V. Rull, home">
+        <span class="identity-mark"><img src="./assets/jr-brand-mark.png" alt="" /></span>
+        <span class="identity-copy"><strong>Justine Rull</strong><small>STUDENT</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-home" href="#home" aria-current="page">Home</a>
+        <a href="#profile-showcase">Projects</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Journey</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="true">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+          <span class="theme-label">Light mode</span>
+        </button>
+        <a class="header-cta" href="mailto:justinerull397@gmail.com">Say hello</a>
+      </div>
+    </header>
 
-<!-- ============ APP ============ -->
-<div id="app-shell">
-  <div class="app-bg"></div>
-  <header>
-    <button id="brand" class="brand" aria-label="Back to welcome">
-      <span class="logo"><i data-lucide="compass"></i></span>
-      <span class="brand-text"><b>EXPLORE CATANDUANES</b><small id="greeting">Welcome, traveler</small></span>
-    </button>
-    <div class="head-right">
-      <button id="weather" class="weather" type="button" aria-label="Current weather at your location" title="Tap to refresh"><span id="w-ico" aria-hidden="true">🌤️</span><b id="w-temp">--°C</b><span class="w-desc" id="w-desc">&nbsp;Checking…</span></button>
-      <button id="menu-btn" class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    </div>
-    <nav id="menu-dropdown" class="glass dropdown" aria-hidden="true">
-      <button data-page="0"><i data-lucide="compass"></i> Discover</button>
-      <button data-page="1"><i data-lucide="map"></i> GPS Guide</button>
-      <button data-page="2"><i data-lucide="bus"></i> Transit</button>
-      <button data-page="3"><i data-lucide="ticket"></i> Book</button>
-      <button data-page="4"><i data-lucide="book-open"></i> Culture</button>
-      <hr>
-      <button id="menu-passport"><i data-lucide="stamp"></i> Island Passport</button>
-      <button id="menu-planner"><i data-lucide="calendar-days"></i> Trip Planner</button>
-      <button id="menu-play"><i data-lucide="gamepad-2"></i> Play &amp; Learn</button>
-      <button id="menu-install" class="hidden"><i data-lucide="download"></i> Install app</button>
-      <hr>
-      <button id="menu-settings"><i data-lucide="palette"></i> Settings &amp; Themes</button>
-    </nav>
-  </header>
-
-  <main id="viewport">
-    <div id="pages-track">
-
-      <!-- PAGE 0 : DISCOVER -->
-      <section class="page" data-index="0"><div class="page-scroll">
-        <div class="container">
-          <div class="page-head">
-            <p class="hello" id="hello-line"></p>
-            <h2>Discover the Island</h2>
-            <p class="muted">Every must-see spot in Catanduanes — tap a card for the story, tap <b>Go</b> for the route.</p>
+    <main id="main-content">
+      <section class="hero page-width" id="home">
+        <div class="hero-copy">
+          <p class="hero-greeting">Hello, I’m Justine —</p>
+          <h1>ComSci Student<br /><span class="hero-tagline" aria-live="off">Fast Learner</span></h1>
+          <p class="hero-description">
+            Second-year Computer Science student at Catanduanes State University (CatSU). Turning curiosity into clean, responsive web experiences — one line of code at a time.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#profile-showcase"><span aria-hidden="true">♧</span> View my work</a>
+            <a class="button button-outline" href="#education"><span aria-hidden="true">⇩</span> My journey</a>
           </div>
-
-          <button id="sotd" class="sotd glass" aria-label="Spot of the day"></button>
-
-          <div class="quick">
-            <button id="qa-passport" class="quick-btn glass"><span>🛂</span><b>Passport</b><small id="qa-pp">0/30</small></button>
-            <button id="qa-planner" class="quick-btn glass"><span>🗓️</span><b>Trip Planner</b><small id="qa-pl">0 saved</small></button>
-            <button id="qa-play" class="quick-btn glass"><span>🎮</span><b>Play &amp; Learn</b><small>Earn badges</small></button>
+          <div class="social-row">
+            <span>FIND ME</span><i aria-hidden="true"></i>
+            <a href="mailto:justinerull397@gmail.com" aria-label="Email Justine">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h16.5v12.5H3.75z" /><path d="m4.5 7 7.5 6 7.5-6" /></svg>
+            </a>
+            <a href="https://www.facebook.com/share/1D2GcFkdAb/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="brand-icon-fill" d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.5V13h2.8v8z" /></svg>
+            </a>
+            <a href="https://www.instagram.com/_xsauztin?stkn=aW5hYTU4NjJuNmhl" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.75" y="3.75" width="16.5" height="16.5" rx="4.5" /><circle cx="12" cy="12" r="3.8" /><circle class="brand-icon-fill" cx="17.5" cy="6.8" r="1.15" /></svg>
+            </a>
           </div>
+        </div>
 
-          <div class="stats">
-            <div class="stat glass"><i data-lucide="map-pinned"></i><b id="stat-total">0</b><small>Spots</small></div>
-            <div class="stat glass"><i data-lucide="stamp"></i><b id="stat-stamps">0</b><small>Stamps</small></div>
-            <div class="stat glass"><i data-lucide="heart"></i><b id="stat-favs">0</b><small>Saved</small></div>
-            <button id="surprise-btn" class="stat glass surprise"><i data-lucide="dices"></i><b>Surprise</b><small>Me!</small></button>
+        <div class="hero-photo">
+          <div class="portrait-floats" aria-hidden="true">
+            <span class="portrait-float portrait-float-orbit"></span>
+            <span class="portrait-float portrait-float-spark">✦</span>
+            <span class="portrait-float portrait-float-dot"></span>
           </div>
+          <div class="photo-frame" aria-hidden="true"></div>
+          <img
+            src="./assets/justine-portrait.png"
+            alt="Justine, a Catanduanes State University computer science student"
+            fetchpriority="high"
+          />
+        </div>
+      </section>
 
-          <div class="filter-row">
-            <div class="search glass"><i data-lucide="search"></i>
-              <input id="search" type="search" placeholder="Search spots…">
+      <section class="stats-section page-width" aria-label="Student highlights">
+        <div class="stat-card"><span class="stat-icon" aria-hidden="true">◷</span><strong>2nd</strong><small>Year student</small></div>
+        <div class="stat-card"><span class="stat-icon" aria-hidden="true">▱</span><strong>1</strong><small>Featured projects</small></div>
+        <div class="stat-card"><span class="stat-icon" aria-hidden="true">⌂</span><strong>CatSU</strong><small>Where I learn</small></div>
+      </section>
+
+      <section class="profile-showcase section-pad" id="profile-showcase" aria-labelledby="profile-showcase-title">
+        <div class="page-width profile-showcase-shell">
+          <div class="profile-hero">
+            <h2 id="profile-showcase-title">Portfolio Showcase</h2>
+            <p>Explore my journey through projects, certifications, and technical expertise.</p>
+
+            <div class="profile-tabs" aria-label="Portfolio categories">
+              <button type="button" class="profile-tab is-active" data-tab="projects">Projects</button>
+              <button type="button" class="profile-tab" data-tab="certificates">Certificates</button>
             </div>
-            <select id="town-filter" class="town-select glass" aria-label="Filter by municipality"></select>
           </div>
-          <div id="category-pills" class="chips"></div>
-          <div class="list-head">
-            <div id="spot-count" class="muted small"></div>
-            <label class="sort-wrap"><span class="muted small">Sort</span>
-              <select id="sort-select" class="sort-select glass" aria-label="Sort spots">
-                <option value="default">Island order</option>
-                <option value="near">Nearest first</option>
-                <option value="budget">Lowest budget</option>
-                <option value="az">A – Z</option>
-              </select></label>
-          </div>
-          <div id="spot-grid" class="grid"></div>
-          <div id="empty" class="glass empty hidden"><i data-lucide="telescope"></i><p>No spots match — try another word.</p></div>
-        </div>
-      </div></section>
 
-      <!-- PAGE 1 : GPS -->
-      <section class="page" data-index="1"><div class="page-scroll">
-        <div class="container">
-          <div class="page-head">
-            <h2>Island GPS Guide</h2>
-            <p class="muted">Live map of every spot. Pick a destination and we draw the road route.</p>
-          </div>
-          <div class="gps-layout">
-            <div class="map-wrap glass">
-              <div id="real-map"></div>
-              <div id="map-legend" class="map-legend"></div>
-              <button id="gps-btn" class="btn-gold floating"><i data-lucide="locate-fixed"></i> Use My GPS</button>
-            </div>
-            <aside class="route-panel glass">
-              <div class="rp-title"><i data-lucide="route"></i> Route</div>
-              <div class="rp-line"><span class="dot a"></span><div><small>From</small><b id="rp-from">Virac Town Center</b></div></div>
-              <div class="rp-line"><span class="dot b"></span><div><small>To</small><b id="rp-to">Pick a destination</b></div></div>
-              <div class="rp-stats">
-                <div><i data-lucide="ruler"></i><b id="rp-dist">— km</b><small>Distance</small></div>
-                <div><i data-lucide="timer"></i><b id="rp-time">— min</b><small>Drive time</small></div>
+          <div class="profile-content">
+            <article class="profile-panel is-active" data-panel="projects">
+              <button class="project-entry" type="button" aria-expanded="false" aria-controls="project-portfolio-detail">
+                <span class="project-entry-preview" aria-hidden="true">
+                  <span class="project-entry-preview-title">Student<br /><em>Developer</em></span>
+                  <span class="project-entry-preview-image"><img src="./assets/justine-portrait.png" alt="" /></span>
+                </span>
+                <span class="project-entry-info">
+                  <span class="project-entry-category">FEATURED PROJECT · 2026</span>
+                  <strong>Personal Website</strong>
+                  <span class="project-entry-description">Explore the design, technologies, and key features behind this portfolio.</span>
+                  <span class="project-entry-open">Open project <span aria-hidden="true">↗</span></span>
+                </span>
+              </button>
+
+              <div class="project-detail" id="project-portfolio-detail" hidden>
+              <div class="profile-card project-portfolio-card">
+                <div class="project-portfolio-layout">
+                  <div class="project-portfolio-copy">
+                    <button class="project-portfolio-back" type="button">← Back to projects</button>
+                    <h3>Personal Website</h3>
+                    <p class="project-portfolio-description">A personal website shares my work, skills, and goals, helping others learn who I am and what I can do.</p>
+
+                    <div class="project-portfolio-metrics">
+                      <div><span class="metric-icon" aria-hidden="true">⟡</span><strong>3</strong><small>Technologies Used</small></div>
+                      <div><span class="metric-icon" aria-hidden="true">✦</span><strong>3</strong><small>Key Features</small></div>
+                    </div>
+
+                  </div>
+
+                  <div class="project-portfolio-preview">
+                    <div class="project-portfolio-screen">
+                      <div class="project-portfolio-screen-top">
+                        <span class="screen-dot"></span>
+                        <span class="screen-dot"></span>
+                        <span class="screen-dot"></span>
+                      </div>
+                      <div class="project-portfolio-screen-body">
+                        <div class="project-portfolio-title">Student<br /><span>Developer</span></div>
+                        <div class="project-portfolio-thumb"><img src="./assets/justine-portrait.png" alt="" /></div>
+                      </div>
+                    </div>
+
+                    <div class="project-portfolio-feature-box">
+                      <h4>Key Features</h4>
+                      <ul>
+                        <li>Responsive on mobile, tablet, and desktop</li>
+                        <li>Working navigation and interactive project details</li>
+                        <li>Accessible controls with light and dark themes</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <p id="gps-status" class="muted small">Tip: allow location access for live tracking.</p>
-              <label class="field"><span>Destination</span>
-                <select id="dest-select"></select></label>
-              <div class="rp-actions">
-                <button id="route-btn" class="btn-gold wide"><i data-lucide="navigation"></i> Calculate Route</button>
-                <button id="book-from-map" class="btn-ghost wide"><i data-lucide="ticket"></i> Book Experiences</button>
               </div>
-            </aside>
-          </div>
-        </div>
-      </div></section>
-
-      <!-- PAGE 2 : TRANSIT -->
-      <section class="page" data-index="2"><div class="page-scroll">
-        <div class="container">
-          <div class="page-head">
-            <h2>Live Departure Board</h2>
-            <p class="muted">Local rides across the island — updated every few seconds. <span class="live"><i></i>LIVE</span></p>
-          </div>
-          <div id="transit-pills" class="chips"></div>
-          <div id="board" class="board glass"></div>
-          <p class="muted small center">Schedules are illustrative — always confirm with the terminal or driver.</p>
-        </div>
-      </div></section>
-
-      <!-- PAGE 3 : BOOK -->
-      <section class="page" data-index="3"><div class="page-scroll">
-        <div class="container">
-          <div class="page-head">
-            <h2>Book Direct</h2>
-            <p class="muted">Local guides, lessons and stays — straight from the island, no middleman.</p>
-          </div>
-          <div id="book-grid" class="grid"></div>
-        </div>
-      </div></section>
-
-      <!-- PAGE 4 : CULTURE -->
-      <section class="page" data-index="4"><div class="page-scroll">
-        <div class="container">
-          <div class="page-head">
-            <h2>Culture &amp; Customs</h2>
-            <p class="muted">Know the island before you land.</p>
-          </div>
-          <div class="grid">
-            <article class="glass phrase-card" id="phrase-card">
-              <span class="badge">Local Phrase of the Day</span>
-              <h3 id="phrase-text">Marhay na aldaw!</h3>
-              <p id="phrase-meaning" class="phrase-meaning">Good day!</p>
-              <p id="phrase-say" class="muted small"></p>
-              <button id="phrase-btn" class="btn-gold"><i data-lucide="refresh-cw"></i> Next phrase</button>
             </article>
-            <div id="culture-grid" class="contents"></div>
+
+            <article class="profile-panel" data-panel="certificates">
+              <div class="profile-card certificate-card">
+                <div class="certificate-copy">
+                  <p class="certificate-eyebrow">TESDA · NATIONAL CERTIFICATE II</p>
+                  <h3>Computer Systems Servicing</h3>
+                  <p>National Certificate II recognizing practical skills in setting up, maintaining, and troubleshooting computer systems.</p>
+                  <div class="certificate-specialty">
+                    <h4>Core competencies</h4>
+                    <ul>
+                      <li>Install and configure computer systems</li>
+                      <li>Set up and configure computer networks</li>
+                      <li>Set up and configure computer servers</li>
+                      <li>Maintain and repair computer systems and networks</li>
+                    </ul>
+                  </div>
+                  <dl class="certificate-details">
+                    <div><dt>Issued</dt><dd>May 21, 2024</dd></div>
+                    <div><dt>Valid through</dt><dd>May 20, 2029</dd></div>
+                  </dl>
+                  <a class="certificate-view" href="./assets/tesda-computer-systems-servicing-nc-ii.png" target="_blank" rel="noopener noreferrer">
+                    View full certificate <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <a class="certificate-image-link" href="./assets/tesda-computer-systems-servicing-nc-ii.png" target="_blank" rel="noopener noreferrer" aria-label="Open full TESDA National Certificate II in Computer Systems Servicing">
+                  <img class="certificate-image" src="./assets/tesda-computer-systems-servicing-nc-ii.png" alt="TESDA National Certificate II in Computer Systems Servicing awarded to Justine Edwin V. Rull, issued May 21, 2024 and valid until May 20, 2029" loading="lazy" />
+                </a>
+              </div>
+            </article>
+
           </div>
         </div>
-      </div></section>
+      </section>
 
-    </div>
-  </main>
+      <section class="about-section section-pad page-width" id="about">
+        <div class="about-heading">
+          <p class="eyebrow">— ABOUT ME</p>
+          <h2>A student who love to <em>explore.</em></h2>
+          <p>I blend classroom fundamentals with hands-on projects, so every concept I learn turns into something I can actually ship.</p>
+        </div>
+        <div class="about-main">
+          <div class="about-photo">
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1100&amp;q=85"
+              alt="Laptop with code open on a welcoming home workspace"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-copy">
+            <p>I am a Computer Science student who loves building things for the web. I enjoy the moment an idea becomes a working interface, and I keep chasing that feeling through every project I take on.</p>
+            <p>When I’m not studying, you’ll find me experimenting with new frameworks, refining side projects, or helping classmates debug their first websites. I care about code that is readable, interfaces that feel effortless, and details that make a page memorable.</p>
+            <div class="about-details">
+              <div><span aria-hidden="true">⌖</span><p><small>BASED IN</small><strong>Catanduanes, Philippines</strong></p></div>
+              <div><span aria-hidden="true">◇</span><p><small>STUDYING</small><strong>BS Computer Science · CatSU</strong></p></div>
+              <div><span aria-hidden="true">✉</span><p><small>EMAIL</small><strong><a href="mailto:justinerull397@gmail.com">justinerull397@gmail.com</a></strong></p></div>
+              <div><span aria-hidden="true">◎</span><p><small>YEAR</small><strong>Second-year student</strong></p></div>
+            </div>
+          </div>
+        </div>
+        <div class="about-skills" aria-label="What I focus on">
+          <article>
+            <span aria-hidden="true">▦</span>
+            <h3>Exploring Ideas</h3>
+            <p>I enjoy turning curiosity into creative concepts and trying new ways to make them work.</p>
+          </article>
+          <article>
+            <span aria-hidden="true">▯</span>
+            <h3>Trying New Things</h3>
+            <p>I love learning fresh tools, testing new ideas, and improving through every experiment.</p>
+          </article>
+          <article>
+            <span aria-hidden="true">◉</span>
+            <h3>Making It Real</h3>
+            <p>From rough thoughts to polished work, I enjoy building things that feel useful and personal.</p>
+          </article>
+        </div>
+      </section>
 
-  <nav id="bottom-nav" class="glass" aria-label="Main">
-    <span id="nav-pill"></span>
-    <button class="nav-btn active" data-page="0"><i data-lucide="compass"></i><span>Discover</span></button>
-    <button class="nav-btn" data-page="1"><i data-lucide="map"></i><span>GPS</span></button>
-    <button class="nav-btn" data-page="2"><i data-lucide="bus"></i><span>Transit</span></button>
-    <button class="nav-btn" data-page="3"><i data-lucide="ticket"></i><span>Book</span></button>
-    <button class="nav-btn" data-page="4"><i data-lucide="book-open"></i><span>Culture</span></button>
-  </nav>
-</div>
+      <section class="skills-section section-pad" id="skills">
+        <div class="page-width">
+          <div class="section-heading">
+            <div><p class="eyebrow">Tools of the trade</p><h2>What a student can <em>bring.</em></h2></div>
+            <p class="section-intro">A growing toolkit for turning ideas into clear, useful experiences.</p>
+          </div>
+          <div class="skills-grid">
+            <article><span class="skill-number">01</span><h3>Product &amp; design</h3><p>Ideas · Prototyping · Wireframing · Research · Interaction design</p></article>
+            <article><span class="skill-number">02</span><h3>Code &amp; technology</h3><p>HTML &amp; CSS · JavaScript · React · Python · Git</p></article>
+            <article><span class="skill-number">03</span><h3>Working together</h3><p>Communication · Curiosity · Feedback · Teamwork</p></article>
+          </div>
+        </div>
+      </section>
 
-<!-- ============ SPOT DETAIL MODAL ============ -->
-<div id="spot-modal" class="modal" aria-hidden="true">
-  <div class="modal-card glass spot-detail">
-    <button class="modal-close" data-close aria-label="Close"><i data-lucide="x"></i></button>
-    <div id="spot-hero" class="spot-hero"></div>
-    <div class="spot-body">
-      <span id="spot-cat" class="badge"></span>
-      <h3 id="spot-name"></h3>
-      <p id="spot-town" class="muted"></p>
-      <p id="spot-desc"></p>
-      <div class="spot-facts">
-        <div class="fact"><small>1-day budget</small><b id="spot-budget">—</b></div>
-        <div class="fact"><small>Municipality</small><b id="spot-muni">—</b></div>
-        <div class="fact wide-fact"><small id="spot-dist-label">From Virac Town Center</small><b id="spot-dist">—</b></div>
-        <div class="fact wide-fact"><small>Coordinates</small><b id="spot-coords">—</b></div>
-      </div>
-      <ul id="spot-tips" class="tips"></ul>
-      <div class="modal-actions">
-        <button id="spot-fav" class="btn-ghost"><i data-lucide="heart"></i> Save</button>
-        <button id="spot-go" class="btn-gold"><i data-lucide="navigation"></i> Go</button>
-      </div>
-    </div>
-  </div>
-</div>
+      <section class="education-section section-pad page-width" id="education">
+        <div class="education-heading"><p class="eyebrow">The learning part</p><h2>Currently in<br /><em>CATSU</em></h2></div>
+        <div class="education-card">
+          <img class="school-mark" src="./assets/catsu-seal.png" alt="Catanduanes State University seal" />
+          <div class="school-details"><span>2ND YEAR · CATANDUANES, PH</span><h3>Catanduanes State University (CatSU)</h3><p>B.S. in Information · Design &amp; Computer Science</p></div>
+        </div>
+      </section>
 
-<!-- ============ BOOKING MODAL ============ -->
-<div id="book-modal" class="modal" aria-hidden="true">
-  <div class="modal-card glass">
-    <button class="modal-close" data-close aria-label="Close"><i data-lucide="x"></i></button>
-    <div id="book-form-view">
-      <span class="badge" id="bk-badge">Booking</span>
-      <h3 id="bk-title"></h3>
-      <p class="muted" id="bk-sub"></p>
-      <label class="field"><span id="bk-date-label">Date</span><input id="bk-date" type="date"></label>
-      <label class="field"><span id="bk-guest-label">Guests</span>
-        <div class="stepper">
-          <button type="button" id="bk-minus" aria-label="Fewer">−</button>
-          <b id="bk-guests">2</b>
-          <button type="button" id="bk-plus" aria-label="More">+</button>
-        </div></label>
-      <div class="total"><span>Total</span><b id="bk-total">₱0</b></div>
-      <p id="bk-error" class="error"></p>
-      <button id="bk-confirm" class="btn-gold wide">Confirm Reservation</button>
-    </div>
-    <div id="book-done-view" class="hidden center">
-      <div class="check"><i data-lucide="check"></i></div>
-      <h3>Reservation Confirmed!</h3>
-      <p class="muted" id="bk-summary"></p>
-      <div class="ref"><small>Reference code</small><b id="bk-ref">—</b></div>
-      <button class="btn-gold wide" data-close>Done</button>
-    </div>
-  </div>
-</div>
+      <section class="reviews-section section-pad page-width" id="reviews">
+        <p class="eyebrow">Reviews</p>
+        <h2>Good work comes from<br /><em>good collaboration.</em></h2>
+        <p class="reviews-note">Project feedback and recommendations will be added here as I continue building and collaborating.</p>
+        <div class="reviews-feedback">
+          <form class="rating-form" id="rating-form">
+            <fieldset class="rating-fieldset">
+              <legend>How would you rate my portfolio?</legend>
+              <div class="rating-stars">
+                <input id="rating-1" type="radio" name="rating" value="1" aria-label="1 star" required />
+                <label for="rating-1"><span aria-hidden="true">★</span></label>
+                <input id="rating-2" type="radio" name="rating" value="2" aria-label="2 stars" />
+                <label for="rating-2"><span aria-hidden="true">★</span></label>
+                <input id="rating-3" type="radio" name="rating" value="3" aria-label="3 stars" />
+                <label for="rating-3"><span aria-hidden="true">★</span></label>
+                <input id="rating-4" type="radio" name="rating" value="4" aria-label="4 stars" />
+                <label for="rating-4"><span aria-hidden="true">★</span></label>
+                <input id="rating-5" type="radio" name="rating" value="5" aria-label="5 stars" />
+                <label for="rating-5"><span aria-hidden="true">★</span></label>
+              </div>
+            </fieldset>
+            <button class="button button-primary rating-submit" type="submit">Send my rating <span aria-hidden="true">↗</span></button>
+            <p class="rating-note" id="rating-note">Your email app will open so you can send your rating.</p>
+          </form>
+          <form class="suggestion-form" id="suggestion-form">
+            <label for="suggestion-message">Have a suggestion?</label>
+            <textarea id="suggestion-message" name="suggestion" rows="3" placeholder="Tell me what I could improve..." required></textarea>
+            <button class="button button-primary rating-submit" type="submit">Send suggestion <span aria-hidden="true">↗</span></button>
+            <p class="rating-note" id="suggestion-note">Your email app will open with your suggestion ready to send.</p>
+          </form>
+        </div>
+      </section>
 
-<!-- ============ PASSPORT MODAL ============ -->
-<div id="passport-modal" class="modal" aria-hidden="true">
-  <div class="modal-card glass passport-card">
-    <button class="modal-close" data-close aria-label="Close"><i data-lucide="x"></i></button>
-    <span class="badge">🛂 Island Passport</span>
-    <div class="pp-top">
-      <div class="pp-ring" id="pp-ring"></div>
-      <div>
-        <h3 id="pp-name">Island Explorer</h3>
-        <p class="muted small" id="pp-sub">0 of 30 spots explored</p>
-        <button id="pp-share" class="btn-gold"><i data-lucide="share-2"></i> Share passport</button>
-      </div>
-    </div>
-    <h4>Stamps</h4>
-    <p class="muted small">Press <b>Go</b> on a spot to collect its stamp. Tap a stamp to open the spot.</p>
-    <div id="pp-stamps" class="stamp-grid"></div>
-    <h4>Achievements <span id="pp-ach-count" class="muted small"></span></h4>
-    <div id="pp-ach" class="ach-list"></div>
-  </div>
-</div>
+      <section class="contact-section" id="contact">
+        <div class="page-width contact-inner">
+          <div class="contact-intro">
+            <p class="eyebrow">— Contact</p>
+            <h2>Let’s build something <em>together.</em></h2>
+            <p>Have a project, an internship opening, or just want to say hi? Drop a message and I’ll get back to you soon.</p>
+          </div>
+          <div class="contact-layout">
+            <div class="contact-sidebar">
+              <div class="contact-details">
+                <h3>Contact details</h3>
+                <p>Prefer a direct line? Reach me through any of these.</p>
+                <a class="contact-detail" href="mailto:justinerull397@gmail.com">
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3.5 5.5h17v13h-17z" /><path d="m4.5 6.5 7.5 6 7.5-6" /></svg>
+                  </span>
+                  <span><small>Email</small><strong>justinerull397@gmail.com</strong></span>
+                </a>
+                <div class="contact-detail">
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.3" /></svg>
+                  </span>
+                  <span><small>Location</small><strong>Catanduanes, Philippines</strong></span>
+                </div>
+                <div class="contact-detail">
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12" /><path d="M9 20v-7h6v7M3 20h18" /></svg>
+                  </span>
+                  <span><small>Studying</small><strong>Computer Science · CatSU</strong></span>
+                </div>
+              </div>
+              <div class="contact-social">
+                <p>Follow along</p>
+                <div class="contact-social-links">
+                  <a href="mailto:justinerull397@gmail.com" aria-label="Email Justine">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h16.5v12.5H3.75z" /><path d="m4.5 7 7.5 6 7.5-6" /></svg>
+                  </a>
+                  <a href="https://www.facebook.com/share/1D2GcFkdAb/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="brand-icon-fill" d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.5V13h2.8v8z" /></svg>
+                  </a>
+                  <a href="https://www.instagram.com/_xsauztin?stkn=aW5hYTU4NjJuNmhl" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.75" y="3.75" width="16.5" height="16.5" rx="4.5" /><circle cx="12" cy="12" r="3.8" /><circle class="brand-icon-fill" cx="17.5" cy="6.8" r="1.15" /></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <form class="contact-form" id="contact-form">
+              <div class="form-row">
+                <label>Your name<input name="name" autocomplete="name" placeholder="Your name" required /></label>
+                <label>Email address<input type="email" name="email" autocomplete="email" placeholder="justinerull397@gmail.com" required /></label>
+              </div>
+              <label>Subject<input name="subject" placeholder="Project inquiry" required /></label>
+              <label>Message<textarea name="message" rows="5" placeholder="Tell me a little about what you have in mind..." required></textarea></label>
+              <button class="button button-primary contact-submit" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.5-7.3L3 10.2 21 3Z" /><path d="m10.3 13.7 5-5" /></svg>
+                Send Message
+              </button>
+              <p class="form-note">Submitting opens your email app with the message ready to send.</p>
+            </form>
+          </div>
+        </div>
+        <a class="back-to-top" href="#home" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7M12 7v13" /></svg></a>
+      </section>
+    </main>
 
-<!-- ============ TRIP PLANNER MODAL ============ -->
-<div id="planner-modal" class="modal" aria-hidden="true">
-  <div class="modal-card glass planner-card">
-    <button class="modal-close" data-close aria-label="Close"><i data-lucide="x"></i></button>
-    <span class="badge">🗓️ Trip Planner</span>
-    <h3>Your island itinerary</h3>
-    <p class="muted small">Built from the spots you saved with ❤️. Nearby spots are grouped into the same day.</p>
-    <div class="pl-ctl"><span>Stops per day</span>
-      <div class="stepper"><button type="button" id="pl-minus" aria-label="Fewer">−</button><b id="pl-per">3</b><button type="button" id="pl-plus" aria-label="More">+</button></div>
-    </div>
-    <div id="pl-summary" class="pl-summary"></div>
-    <div id="pl-days"></div>
-    <p class="muted small pl-note">Budget estimate: each day uses the highest 1-day budget among its stops, since the budgets are per day. Distances are straight-line estimates.</p>
-    <div class="modal-actions">
-      <button id="pl-copy" class="btn-ghost"><i data-lucide="copy"></i> Copy itinerary</button>
-      <button id="pl-browse" class="btn-gold"><i data-lucide="compass"></i> Browse spots</button>
-    </div>
-  </div>
-</div>
+    <footer class="site-footer page-width">
+      <a class="identity footer-identity" href="#home"><span class="identity-mark"><img src="./assets/jr-brand-mark.png" alt="" /></span><span class="identity-copy"><strong>Justine Rull</strong><small>STUDENT</small></span></a>
+      <p>Designed with curiosity in Catanduanes, Philippines.</p>
+      <p>© 2026 Justine Edwin V. Rull</p>
+    </footer>
+    <script>
+      const themeToggle = document.querySelector(".theme-toggle");
+      const themeIcon = themeToggle.querySelector(".theme-icon");
+      const themeLabel = themeToggle.querySelector(".theme-label");
+      const themeColor = document.querySelector('meta[name="theme-color"]');
 
-<!-- ============ QUIZ / GAMES MODAL ============ -->
-<div id="quiz-modal" class="modal" aria-hidden="true">
-  <div class="modal-card glass quiz-card">
-    <button class="modal-close" data-close aria-label="Close"><i data-lucide="x"></i></button>
-    <div id="quiz-menu">
-      <span class="badge">🎮 Play &amp; Learn</span>
-      <h3>Pick a game</h3>
-      <button class="game-tile" data-game="spots"><span>🧭</span><div><b>Guess the Spot</b><small>Match the description to the place</small></div></button>
-      <button class="game-tile" data-game="phrases"><span>💬</span><div><b>Bicol Phrases</b><small>Test the phrases from the Culture page</small></div></button>
-      <p class="muted small" id="quiz-best"></p>
-    </div>
-    <div id="quiz-play" class="hidden">
-      <div class="quiz-top"><span id="quiz-q">Question 1/5</span><span id="quiz-score">Score 0</span></div>
-      <div class="sc-bar"><i id="quiz-fill"></i></div>
-      <p id="quiz-prompt" class="quiz-prompt"></p>
-      <p id="quiz-clue" class="muted small"></p>
-      <div id="quiz-opts" class="quiz-opts"></div>
-      <button id="quiz-next" class="btn-gold wide hidden">Next</button>
-    </div>
-    <div id="quiz-end" class="hidden center">
-      <div class="quiz-emoji" id="quiz-emoji">🏆</div>
-      <h3 id="quiz-title"></h3>
-      <p id="quiz-result" class="muted"></p>
-      <div class="modal-actions">
-        <button id="quiz-again" class="btn-ghost">Play again</button>
-        <button id="quiz-menu-btn" class="btn-gold">Other game</button>
-      </div>
-    </div>
-  </div>
-</div>
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.dataset.theme = theme;
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+        themeToggle.title = `Switch to ${isDark ? "light" : "dark"} mode`;
+        themeIcon.textContent = isDark ? "☀" : "☾";
+        themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+        themeColor.content = isDark ? "#13100e" : "#fdfbf8";
+      }
 
-<!-- ============ SETTINGS MODAL (themes) ============ -->
-<div id="settings-modal" class="modal" aria-hidden="true">
-  <div class="modal-card glass settings-card">
-    <button class="modal-close" data-close aria-label="Close"><i data-lucide="x"></i></button>
-    <span class="badge">⚙️ Settings</span>
-    <h3>Choose your theme</h3>
-    <p class="muted small">Pick a look for the whole app. Your choice is saved on this device.</p>
-    <div id="theme-grid" class="theme-grid"></div>
-  </div>
-</div>
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem("justine-portfolio-theme", nextTheme);
+        } catch (error) {
+          console.warn("Unable to save the color theme; the selection will last for this page view.", error);
+        }
+      });
 
-<div id="toast" class="toast" role="status"></div>
-<canvas id="confetti"></canvas>
+      applyTheme(document.documentElement.dataset.theme);
 
-<script src="https://unpkg.com/lucide@latest"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="script.js"></script>
-</body>
+      const heroTagline = document.querySelector(".hero-tagline");
+      const heroTaglines = [
+        "Fast Learner",
+        "Willing to Learn",
+        "Explore Freely",
+        "Lazy but with Big Dreams",
+        "Learn from Mistakes"
+      ];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let taglineIndex = 0;
+
+      if (!reduceMotion.matches) {
+        window.setInterval(() => {
+          taglineIndex = (taglineIndex + 1) % heroTaglines.length;
+          heroTagline.classList.remove("is-changing");
+          heroTagline.textContent = heroTaglines[taglineIndex];
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => heroTagline.classList.add("is-changing"));
+          });
+        }, 2800);
+      }
+
+      const showcaseTabs = document.querySelectorAll(".profile-tab");
+      const showcasePanels = document.querySelectorAll(".profile-panel");
+
+      showcaseTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.tab;
+
+          showcaseTabs.forEach((button) => {
+            button.classList.toggle("is-active", button === tab);
+          });
+
+          showcasePanels.forEach((panel) => {
+            panel.classList.toggle("is-active", panel.dataset.panel === target);
+          });
+        });
+      });
+
+      const projectEntry = document.querySelector(".project-entry");
+      const projectDetail = document.querySelector("#project-portfolio-detail");
+      const projectBack = projectDetail.querySelector(".project-portfolio-back");
+
+      projectEntry.addEventListener("click", () => {
+        projectEntry.hidden = true;
+        projectDetail.hidden = false;
+        projectEntry.setAttribute("aria-expanded", "true");
+        projectBack.focus();
+      });
+
+      projectBack.addEventListener("click", () => {
+        projectBack.disabled = true;
+        projectDetail.classList.add("is-closing");
+        projectEntry.setAttribute("aria-expanded", "false");
+      });
+
+      projectDetail.addEventListener("animationend", (event) => {
+        if (event.target !== projectDetail || event.animationName !== "project-detail-exit") return;
+        projectDetail.classList.remove("is-closing");
+        projectDetail.hidden = true;
+        projectBack.disabled = false;
+        projectEntry.hidden = false;
+        projectEntry.focus();
+      });
+
+      const introScreen = document.querySelector("#intro-screen");
+      const introSkip = introScreen.querySelector(".intro-skip");
+      const introInertTargets = [
+        document.querySelector(".skip-link"),
+        document.querySelector(".site-header"),
+        document.querySelector("main"),
+        document.querySelector(".site-footer")
+      ];
+      let introTimer;
+
+      function dismissIntro() {
+        if (introScreen.classList.contains("is-leaving")) return;
+        window.clearTimeout(introTimer);
+        introScreen.classList.add("is-leaving");
+        introScreen.setAttribute("aria-hidden", "true");
+        introInertTargets.forEach((target) => { target.inert = false; });
+        document.body.classList.remove("intro-open");
+        window.setTimeout(() => { introScreen.hidden = true; }, 550);
+      }
+
+      introInertTargets.forEach((target) => { target.inert = true; });
+      introSkip.addEventListener("click", dismissIntro);
+      introSkip.focus();
+      introTimer = window.setTimeout(
+        dismissIntro,
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1200 : 3400
+      );
+
+      document.querySelector("#contact-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const values = new FormData(form);
+        const subject = String(values.get("subject")).trim();
+        const body = [
+          `Name: ${String(values.get("name")).trim()}`,
+          `Email: ${String(values.get("email")).trim()}`,
+          "",
+          String(values.get("message")).trim()
+        ].join("\n");
+        window.location.href = `mailto:justinerull397@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+
+      document.querySelector("#rating-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const rating = new FormData(form).get("rating");
+        if (!rating) return;
+        const subject = "Portfolio rating";
+        const body = `I rate your portfolio ${rating} out of 5 stars.`;
+        document.querySelector("#rating-note").textContent = "Your email app should open with your rating ready to send.";
+        window.location.href = `mailto:justinerull397@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+
+      document.querySelector("#suggestion-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const suggestion = new FormData(event.currentTarget).get("suggestion");
+        if (typeof suggestion !== "string" || !suggestion.trim()) return;
+        const subject = "Portfolio suggestion";
+        const body = suggestion.trim();
+        document.querySelector("#suggestion-note").textContent = "Your email app should open with your suggestion ready to send.";
+        window.location.href = `mailto:justinerull397@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+
+      const ratingStars = document.querySelector(".rating-stars");
+      ratingStars.addEventListener("change", (event) => {
+        if (event.target.name !== "rating") return;
+        const value = Number(event.target.value);
+        ratingStars.querySelectorAll("label").forEach((label, index) => {
+          label.classList.toggle("is-selected", index < value);
+        });
+      });
+
+      const revealTargets = document.querySelectorAll(
+        ".project-card, .profile-hero, .project-entry, .project-portfolio-card, .about-section, .about-skills article, .skills-section, .skills-grid article, .education-section, .education-card, .reviews-section, .contact-inner, .stat-card"
+      );
+      function startRevealAnimations() {
+        if (document.visibilityState !== "visible") return;
+        document.removeEventListener("visibilitychange", startRevealAnimations);
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+
+        revealTargets.forEach((target) => target.classList.add("reveal-target"));
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealTargets.forEach((target) => revealObserver.observe(target));
+      }
+
+      if (document.visibilityState === "visible") {
+        startRevealAnimations();
+      } else {
+        document.addEventListener("visibilitychange", startRevealAnimations);
+      }
+    </script>
+  </body>
 </html>
